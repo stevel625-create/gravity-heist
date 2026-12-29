@@ -1,0 +1,26 @@
+{
+  "name": "gravity-heist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "web": "node tools/build-web.mjs",
+    "sync": "npm run web && cap sync",
+    "android": "npm run sync && cd android && ./gradlew assembleDebug",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/londrina-solid": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1",
+    "esbuild": "^0.28.2"
+  }
+}

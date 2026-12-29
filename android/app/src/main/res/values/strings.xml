@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gravity Heist</string>
+    <string name="title_activity_main">Gravity Heist</string>
+    <string name="package_name">com.zorvexentertainment.gravityheist</string>
+    <string name="custom_url_scheme">com.zorvexentertainment.gravityheist</string>
+</resources>

@@ -1,0 +1,15 @@
+{
+  "appId": "com.zorvexentertainment.gravityheist",
+  "appName": "Gravity Heist",
+  "webDir": "www",
+  "backgroundColor": "#5b1230",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
+  },
+  "android": {
+    "minWebViewVersion": 105
+  }
+}
