@@ -34,11 +34,25 @@ pick a phone or simulator, and press Run. Needs iOS 16 or later.
 Android APK and the iOS simulator app. The simulator app shows that the iOS project compiles; it can't be installed on an iPhone,
 which needs an Apple Developer account and signing.
 
-### Before the stores
+### Store releases
 
-1. The app ID is `com.zorvexentertainment.gravityheist`. It is permanent once published, so be sure of it first.
-2. Replace the stand-ins in `commerce.js` with real in-app purchases and ads, or remove the store. Ad SDKs also need
-   consent prompts, and an updated `ios/App/App/PrivacyInfo.xcprivacy`.
-3. Build with `node tools/build-web.mjs --release && npx cap sync`, which removes the "open all levels" button.
-4. Sign: create an Android upload key and keep it out of git, then `./gradlew bundleRelease`. In Xcode, Product > Archive.
-5. Prepare a privacy policy, screenshots and age rating for each store.
+Run **Release to stores** under Actions on GitHub (`.github/workflows/release.yml`). It builds without the shop, ads and the
+"open all levels" button; the casino opens after 100 finished heists instead. Android gives a signed `.aab` to upload in Play
+Console. iOS goes straight to TestFlight. Build numbers follow the run number; change the version shown to players in
+`android/app/build.gradle` (`versionName`) and Xcode (`MARKETING_VERSION`).
+
+It needs these repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret | What it is |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore, base64, key alias `upload` |
+| `ANDROID_KEYSTORE_PASSWORD` | Its password |
+| `APPLE_TEAM_ID` | Ten characters, from Membership details at developer.apple.com |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | From App Store Connect > Users and Access > Integrations |
+| `ASC_KEY_P8` | The whole text of that key's `.p8` file. The key needs the Admin role so it can create signing certificates. |
+
+Never commit any of these. The app ID `com.zorvexentertainment.gravityheist` is permanent once published.
+Store text and form answers are in `docs/store-listing.md`; the privacy policy is `PRIVACY.md`.
+
+To sell things later, replace the stand-ins in `commerce.js`, turn `SHOP` on in `game.js`, and update the privacy
+policy, both stores' data forms and `ios/App/App/PrivacyInfo.xcprivacy`.

@@ -1,6 +1,6 @@
 // Assembles www/, the copy of the game that ships inside the Android and iOS apps.
 //   node tools/build-web.mjs             test build
-//   node tools/build-web.mjs --release   also removes the "open all levels" button
+//   node tools/build-web.mjs --release   store build: no shop, ads or "open all levels" button
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 process.chdir(new URL('..', import.meta.url).pathname);

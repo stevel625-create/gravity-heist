@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "com.zorvexentertainment.gravityheist"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // GitHub releases count from 101; the first upload was built by hand as 1
+        versionCode(System.getenv('BUILD_NUMBER') ? 100 + (System.getenv('BUILD_NUMBER') as Integer) : 1)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,8 +23,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        upload {
+            // Set by .github/workflows/release.yml from the repository's secrets
+            if (System.getenv('ANDROID_KEYSTORE')) {
+                storeFile file(System.getenv('ANDROID_KEYSTORE'))
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias 'upload'
+                keyPassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv('ANDROID_KEYSTORE')) signingConfig signingConfigs.upload
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

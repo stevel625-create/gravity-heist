@@ -12,7 +12,7 @@ const CHAPTERS = [
   { name: 'Magnet works', c: ['#521040', '#f7b1a4', '#ea9488', '#ffe04a'], tip: 'Guards in red wear magnet boots and never fall. Dodge them, or drop a crate on them.' },
   { name: 'Crown treasury', c: ['#4c2c00', '#fae093', '#ecc968', '#d3224a'], tip: 'Several artifacts here. The exit opens when you hold them all.' },
   { name: 'The zero vault', c: ['#171516', '#f2ece3', '#dcd2c4', '#e5262b'], tip: 'Everything you have learned, in one building.' }];
-const CASINO = { name: 'Zero-G casino', c: ['#8b0d2b', '#f8e4c4', '#e9cb9e', '#2456c8'], tip: 'A premium job. Two artifacts, and the house is watching.' };
+const CASINO = { name: 'Zero-G casino', c: ['#8b0d2b', '#f8e4c4', '#e9cb9e', '#2456c8'], tip: 'A high-stakes job. Two artifacts, and the house is watching.' };
 
 // Crew: passives only ever help, so every level stays solvable with anyone.
 const CREW = [

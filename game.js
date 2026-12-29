@@ -1,5 +1,7 @@
 // Screens, input, animation and saving.
 {
+// Store builds have no shop and no ads until commerce.js is real. The casino is earned instead.
+const SHOP = !globalThis.RELEASE, CASINO_AT = 100;
 const $ = i => document.getElementById(i), { CHAPTERS, CASINO, CREW, SKINS, at, ang } = ART, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lvl = ([w, par, bpar, map]) => ({ w, par, bpar, map }), CAMP = PACKS.campaign;
 
@@ -167,7 +169,7 @@ function act(a) {
 const WHY = { shock: ['Fried', 'That was a shock plate. It counts even when you only fall past.'], beam: ['Tripped the alarm', 'You touched a live beam. Which beams are live depends on which way gravity points.'], grab: ['Caught', 'You ran straight into a guard.'], seen: ['Spotted', 'You ended the turn in a guard\u2019s line of sight.'] };
 async function caught(w) {
   P.queue = null; chord(330, 247, 165); const me = P, left = supply('rewind') - P.used.rewind;
-  const r = await ask(WHY[w][0], `<p>${WHY[w][1]}</p>`, left > 0 ? [[`Rewind (${left} left)`, 'rw'], ['Restart', 're']] : [['Restart', 're'], ['Watch an ad for 3 rewinds', 'ad']]);
+  const r = await ask(WHY[w][0], `<p>${WHY[w][1]}</p>`, left > 0 ? [[`Rewind (${left} left)`, 'rw'], ['Restart', 're']] : [['Restart', 're'], ...(SHOP ? [['Watch an ad for 3 rewinds', 'ad']] : [])]);
   if (P !== me) return;
   if (r === 'rw') use('rewind'); else if (r === 'ad') { if (await COMMERCE.rewardedAd()) { P.used.rewind -= 3; use('rewind'); } else caught(w); } else again();
 }
@@ -180,7 +182,7 @@ async function won() {
   let doubled = false;
   for (;;) {
     const p = ask(art.name, `<canvas id="prize" width="300" height="260"></canvas><ul>${[['Escaped', got & 1], ['Cash bag', got & 2], [`${moves()} moves, limit ${q}`, got & 4]].map(([n, y]) => `<li class="${y ? 'on' : ''}"><i></i>${n}<span>${y ? 'Done' : 'Missed'}</span></li>`).join('')}</ul><p>${pay ? `The fence pays <b>$${doubled ? pay * 2 : pay}</b>.` : 'You have already been paid for this one.'}</p>`,
-      [last ? ['Back to heists', 'home'] : ['Next heist', 'next'], ['Replay', 're'], ...(pay && !doubled ? [['Double it with an ad', 'ad']] : [])]);
+      [last ? ['Back to heists', 'home'] : ['Next heist', 'next'], ['Replay', 're'], ...(SHOP && pay && !doubled ? [['Double it with an ad', 'ad']] : [])]);
     const g = $('prize').getContext('2d'), c = getComputedStyle(document.documentElement); g.translate(150, 130); g.scale(400, 400); g.fillStyle = c.getPropertyValue('--shade'); g.beginPath(); g.arc(0, 0, .31, 0, 7); g.fill(); ART.SHAPES[art.shape](g, c.getPropertyValue('--wall').trim(), ART.shade(c.getPropertyValue('--wall').trim()));
     const r = await p; if (P !== me) return;
     if (r === 'ad') { if (await COMMERCE.rewardedAd()) { doubled = true; S.cash += pay; save(); chord(660, 880); } continue; }
@@ -200,7 +202,7 @@ async function contract(daily) {
 }
 const TABS = {
   heists() {
-    const n = cur(), done = S.stars.campaign.filter(Boolean).length, cas = S.packs.includes('casino');
+    const n = cur(), done = S.stars.campaign.filter(Boolean).length, cas = SHOP ? S.packs.includes('casino') : done >= CASINO_AT;
     const grid = (pack, from, len, max) => `<div class="lv">${Array.from({ length: len }, (_, k) => { const i = from + k, s = S.stars[pack][i] || 0, ok = S.open || i <= max || s; return `<button data-p="${pack}" data-l="${i}" class="${i === max && !s ? 'now' : ''}" ${ok ? '' : 'disabled'} aria-label="Level ${i + 1}, ${[1, 2, 4].filter(b => s & b).length} of 3 marks${ok ? '' : ', locked'}">${i + 1}<span class="dots">${[1, 2, 4].map(b => `<i class="${s & b ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div>`;
     let cm = 0; while (cm < 24 && S.stars.casino[cm]) cm++;
     return `<section id="hero" class="wrap"><div class="txt"><h1>Gravity Heist</h1><p>The guards patrol the floor. Nobody checks the ceiling. Turn the building upside down, take the artifact and get out.</p>
@@ -208,8 +210,8 @@ const TABS = {
       <div class="row"><button class="alt" id="daily">Today\u2019s contract${S.daily === dayKey() ? ' (done)' : ''}</button><button class="alt" id="free">Random contract</button></div></div><canvas id="demo" role="img" aria-label="A thief working through a building in cutaway"></canvas></section>
       <section class="pane"><div class="wrap"><h2>${CHAPTERS[chap].name}</h2><p class="note">${CHAPTERS[chap].tip}</p><div class="chips" role="group" aria-label="Chapter">${CHAPTERS.map((c, i) => `<button data-c="${i}" aria-pressed="${i === chap}">${c.name}</button>`).join('')}</div>
       ${grid('campaign', chap * 50, 50, n)}
-      <div class="row" style="margin-top:18px"><button class="alt" id="skip">Watch an ad to skip heist ${n + 1}</button>${globalThis.RELEASE ? '' : `<button class="alt" id="open" aria-pressed="${S.open}">${S.open ? 'Lock levels again' : 'Playtest: open all levels'}</button>`}</div>
-      <div class="sec"><h2>${CASINO.name}</h2><p class="note">25 premium missions, two artifacts in each.</p>${cas ? grid('casino', 0, 25, cm) : '<div class="row" style="margin-top:14px"><button class="go" id="tostore">See it in the store</button></div>'}</div></div></section>`;
+      <div class="row" style="margin-top:18px">${SHOP ? `<button class="alt" id="skip">Watch an ad to skip heist ${n + 1}</button>` : ''}${globalThis.RELEASE ? '' : `<button class="alt" id="open" aria-pressed="${S.open}">${S.open ? 'Lock levels again' : 'Playtest: open all levels'}</button>`}</div>
+      <div class="sec"><h2>${CASINO.name}</h2><p class="note">25 ${SHOP ? 'premium' : 'bonus'} missions, two artifacts in each.${SHOP || cas ? '' : ` Opens once you have finished ${CASINO_AT} heists.`}</p>${cas ? grid('casino', 0, 25, cm) : SHOP ? '<div class="row" style="margin-top:14px"><button class="go" id="tostore">See it in the store</button></div>' : ''}</div></div></section>`;
   },
   crew: () => `<section class="pane"><div class="wrap"><h2>Pick your thief</h2><p class="note">Every heist can be finished with anyone. A specialist just makes it easier.</p><div class="cards">${CREW.map(c => { const o = S.own.includes(c.id), on = S.crew === c.id; return `<article class="${on ? 'sel' : ''}"><canvas data-crew="${c.id}" width="480" height="300" role="img" aria-label="${c.name}"></canvas><h3>${c.name}</h3><p>${c.perk}</p><button class="${on ? 'alt' : 'go'}" data-hire="${c.id}" ${on || (!o && S.cash < c.cost) ? 'disabled' : ''}>${on ? 'On the job' : o ? 'Choose' : 'Hire for ' + usd(c.cost)}</button></article>`; }).join('')}</div>
     <div class="sec"><h2>Suits</h2><div class="skins">${SKINS.map(k => { const o = S.own.includes(k.id) || (k.pack && S.packs.includes(k.pack)); return `<button data-skin="${k.id}" aria-pressed="${S.skin === k.id}" ${o || S.cash >= k.cost ? '' : 'disabled'}><span class="sw" style="background:linear-gradient(135deg,${k.c[0]} 50%,${k.c[1]} 50%)"></span>${k.name}${o ? '' : ', ' + usd(k.cost)}</button>`; }).join('')}</div></div></div></section>`,
@@ -270,6 +272,7 @@ for (const n of ['pointerup', 'pointercancel']) st.addEventListener(n, () => o =
 document.querySelectorAll('#pad [data-a]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); act(b.dataset.a === 'w' ? P.s.g : +b.dataset.a); }));
 $('back').onclick = () => { if (P.job.pack === 'campaign') chap = P.job.ch; home(); };
 $('mute').onclick = () => { S.mute = !S.mute; save(); $('mute').textContent = S.mute ? 'Sound off' : 'Sound on'; };
+document.querySelector('[data-tab=store]').hidden = !SHOP;
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => home(b.dataset.tab));
 
 // Hardware back: true when the game used it, false when the app should step aside.
