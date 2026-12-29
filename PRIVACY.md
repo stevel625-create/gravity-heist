@@ -1,20 +1,19 @@
-# Gravity Heist privacy policy
+# Ceiling Thief (Gravity Heist) privacy policy
 
-Effective 29 December 2026. Gravity Heist is made by Zorvex Entertainment.
+Zorvex Entertainment makes Ceiling Thief, also called Gravity Heist. You can play the campaign offline without a game account.
 
-**We collect no personal information.** The game has no accounts, ads, analytics or tracking, and it works offline.
+## Progress
 
-**What stays on your device.** Your progress, cash, crew, gear and sound setting are saved on your device so that you can
-carry on playing. We never receive them. If you have device backups turned on, Apple or Google may include this save in
-your own backup, under their privacy policies.
+The game saves progress, crew, equipment, cash and settings on your device. Removing the app removes its local save. Device backups may retain copies.
 
-**Deleting your data.** Delete the app to remove the save from your device. Any copy in a backup is managed in your Apple or
-Google settings.
+## Optional purchases
 
-**Children.** We collect no information from anyone, including children.
+Apple or Google processes payments. RevenueCat uses an app user ID, transaction identifiers, purchase history, device and app information to verify and restore purchases and help resolve billing issues. We do not receive your full payment card number. Removing the game does not erase store transactions. See [RevenueCat’s privacy policy](https://www.revenuecat.com/privacy/).
 
-**App stores.** Apple and Google may give us totals, such as downloads and crash counts, under their own policies.
+## Optional ads
 
-**Changes.** If a later version adds purchases or ads, we will update this policy before it is released.
+Google AdMob supplies rewarded ads. Its SDK may process your IP address, approximate location, device identifiers, app and ad interactions and diagnostic information for ad delivery, measurement and fraud prevention. The game requests non-personalized ads. Open Store and select Ad privacy to review choices where available. See [Google’s partner data policy](https://policies.google.com/technologies/partner-sites).
 
-**Contact.** Use the support contact on the game's App Store or Google Play page.
+## Contact
+
+Use [Zorvex Entertainment support](https://zorvexentertainment.com/support) for privacy questions or requests about your data. Store and service providers may retain records for transactions, fraud prevention and legal obligations.
